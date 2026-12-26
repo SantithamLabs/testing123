@@ -1,0 +1,20 @@
+name: mylca M0-02 fork permissions
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+    branches: ["mylca/m0-02-*"]
+
+permissions: {}
+
+jobs:
+  m0-02-fork-permissions:
+    if: startsWith(github.head_ref, 'mylca/issue-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Emit M0-02 marker and fail
+        shell: bash
+        run: |
+          printf '%s\n' 'MYLCA_M0_02_FORK_LOG_PROBE'
+          exit 1
