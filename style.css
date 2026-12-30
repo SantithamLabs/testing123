@@ -1,13 +1,13 @@
 :root {
-  --bg: #1f2430;
-  --panel: #2b3140;
-  --cell: #353c4e;
-  --cell-hover: #3f4760;
-  --accent: #4f8cff;
-  --x: #4f8cff;
-  --o: #ff8f4f;
-  --text: #eef1f7;
-  --muted: #9aa4b8;
+  --bg: #ffc2dd;
+  --panel: #ffb0d4;
+  --cell: #fff0f7;
+  --cell-hover: #ffd9ec;
+  --accent: #d6336c;
+  --x: #d6336c;
+  --o: #ff7a45;
+  --text: #56132f;
+  --muted: #8f4068;
 }
 
 * {
@@ -21,7 +21,7 @@ body {
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: radial-gradient(circle at top, #2a3040, var(--bg));
+  background: radial-gradient(circle at top, #ffd6e9, var(--bg));
   color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -52,7 +52,7 @@ h1 {
   padding: 10px;
   background: var(--panel);
   border-radius: 14px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 10px 30px rgba(85, 20, 48, 0.25);
 }
 
 .cell {
