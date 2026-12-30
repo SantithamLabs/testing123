@@ -109,6 +109,31 @@
     return best;
   }
 
+  // Probability that the computer plays a random legal move instead of the
+  // optimal one. Keeping this above zero makes the computer beatable.
+  var RANDOM_MOVE_CHANCE = 0.3;
+
+  function randomMove(board, rng) {
+    var moves = availableMoves(board);
+    if (moves.length === 0) {
+      return -1;
+    }
+    var index = Math.floor(rng() * moves.length);
+    if (index >= moves.length) {
+      index = moves.length - 1;
+    }
+    return moves[index];
+  }
+
+  function chooseMove(board, rng, chance) {
+    var random = typeof rng === 'function' ? rng : Math.random;
+    var probability = typeof chance === 'number' ? chance : RANDOM_MOVE_CHANCE;
+    if (probability > 0 && random() < probability) {
+      return randomMove(board, random);
+    }
+    return bestMove(board);
+  }
+
   function initGame() {
     var boardEl = document.getElementById('board');
     var statusEl = document.getElementById('status');
@@ -162,7 +187,7 @@
       if (over) {
         return;
       }
-      var move = bestMove(board);
+      var move = chooseMove(board);
       if (move >= 0) {
         board[move] = COMPUTER;
         render();
@@ -216,12 +241,15 @@
     COMPUTER: COMPUTER,
     EMPTY: EMPTY,
     LINES: LINES,
+    RANDOM_MOVE_CHANCE: RANDOM_MOVE_CHANCE,
     emptyBoard: emptyBoard,
     winnerOf: winnerOf,
     isFull: isFull,
     availableMoves: availableMoves,
     opponent: opponent,
     bestMove: bestMove,
+    randomMove: randomMove,
+    chooseMove: chooseMove,
     initGame: initGame
   };
 
