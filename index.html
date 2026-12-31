@@ -3,30 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tic-Tac-Toe</title>
+  <title>Games</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="game">
-    <h1>Tic-Tac-Toe</h1>
-    <p id="status" class="status" role="status" aria-live="polite">Your turn (X)</p>
+  <main class="menu">
+    <h1>Games</h1>
+    <p class="status">Pick a game to play</p>
 
-    <div class="board" id="board" role="grid" aria-label="Tic-Tac-Toe board">
-      <button type="button" class="cell" data-index="0" aria-label="Cell 1 empty"></button>
-      <button type="button" class="cell" data-index="1" aria-label="Cell 2 empty"></button>
-      <button type="button" class="cell" data-index="2" aria-label="Cell 3 empty"></button>
-      <button type="button" class="cell" data-index="3" aria-label="Cell 4 empty"></button>
-      <button type="button" class="cell" data-index="4" aria-label="Cell 5 empty"></button>
-      <button type="button" class="cell" data-index="5" aria-label="Cell 6 empty"></button>
-      <button type="button" class="cell" data-index="6" aria-label="Cell 7 empty"></button>
-      <button type="button" class="cell" data-index="7" aria-label="Cell 8 empty"></button>
-      <button type="button" class="cell" data-index="8" aria-label="Cell 9 empty"></button>
-    </div>
-
-    <button type="button" id="reset" class="reset">Reset</button>
-    <p class="hint">You are <strong>X</strong>. The computer plays <strong>O</strong>.</p>
+    <nav class="game-list" aria-label="Game catalog">
+      <a class="game-card" href="tic-tac-toe.html">
+        <span class="game-card-title">Tic-Tac-Toe</span>
+        <span class="game-card-text">Beat the computer in classic X and O.</span>
+      </a>
+      <a class="game-card" href="pong.html">
+        <span class="game-card-title">Pong</span>
+        <span class="game-card-text">Rally against the computer with your paddle.</span>
+      </a>
+    </nav>
   </main>
-
-  <script src="script.js"></script>
 </body>
 </html>

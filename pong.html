@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pong</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game game-pong">
+    <p class="back"><a href="index.html">&larr; All games</a></p>
+    <h1>Pong</h1>
+    <p id="pong-status" class="status" role="status" aria-live="polite">Press Space or tap to serve</p>
+
+    <div class="pong-score" aria-live="off">
+      <span id="pong-player-score">0</span>
+      <span class="pong-score-sep">:</span>
+      <span id="pong-cpu-score">0</span>
+    </div>
+
+    <canvas id="pong-canvas" class="pong-canvas" width="480" height="320"
+      aria-label="Pong court. Move with the mouse, touch or the up and down arrow keys."></canvas>
+
+    <button type="button" id="pong-reset" class="reset">Reset</button>
+    <p class="hint">Move with the <strong>mouse</strong>, <strong>touch</strong> or <strong>&uarr;</strong>/<strong>&darr;</strong>. First to 7 wins.</p>
+  </main>
+
+  <script src="pong.js"></script>
+</body>
+</html>
